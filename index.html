@@ -1,5 +1,11 @@
-<!doctype html>
-<html lang="it">
+<!-- Images section for embedding -->
+<div class="images">
+  <img id="img1" src=https://drive.google.com/file/d/1y2ZTvOGs5DtyVJwU3pTlu3a5p8A4up4Q/view" alt="MrTeo Image 1">
+  <img id="img2" src=https://drive.google.com/file/d/1l8RCWsFQML_XLmsCFTiIzEoj6g_yFSML/view" alt="MrTeo Image 2">
+  <img id="img3" src=https://drive.google.com/file/d/1FU4dL-MSi2crNqAl481FOrOX3MFnWq-K/view" alt="MrTeo Image 3">
+  <img id="img4" src=https://drive.google.com/file/d/1fPdD44EUzqkqs1HdiCU9gl4G6GcjqQK-/view" alt="MrTeo Image 4">
+</div><!-- Images section for embedding -->
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -69,6 +75,9 @@
     .rar-LEGENDARY .badge{background:var(--accent)}
     .rar-LEGENDARY .art{background:#2b250e}
     .rar-LEGENDARY .sun{background:radial-gradient(closest-side,rgba(255,214,94,.98),rgba(255,214,94,.42) 60%,rgba(255,214,94,0) 75%)}
+    
+    /* Hide images section */
+    .images { display: none; }
   </style>
 </head>
 <body>
@@ -133,13 +142,21 @@
   </main>
 
   <dialog id="viewer" class="viewer"><button class="x" onclick="viewer.close()">✕</button><img id="vImg" alt="Card image"/><div id="vTitle"></div></dialog>
-
+  
+  <!-- Images section for embedding -->
+  <div class="images">
+    <img id="img1" src="" alt="MrTeo Image 1">
+    <img id="img2" src="" alt="MrTeo Image 2">
+    <img id="img3" src="" alt="MrTeo Image 3">
+    <img id="img4" src="" alt="MrTeo Image 4">
+  </div>
+  
   <footer class="footnote">© Creatore di mondi — MrTeo</footer>
 
   <!-- html2canvas -->
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script>
-  // Card data
+  // Card data - Updated with Google Drive image URL
   const cards = [
     {
       "id": "mrteo-wanderer-001",
@@ -172,9 +189,9 @@
       "basePower": 4,
       "rarity": "COMMON",
       "flavor": "Tendo a rimirare il vasto sole, non importa se mi acceco.",
-      "imageUrl": "https://drive.google.com/uc?id=1y2ZTvOGs5DtyVJwU3pTlu3a5p8A4up4Q",
       "artist": "Creatore di mondi",
-      "set": "Core Set 1"
+      "set": "Core Set 1",
+      "imageUrl": "https://drive.google.com/uc?id=1y2ZTvOGs5DtyVJwU3pTlu3a5p8A4up4Q"
     },
     {
       "id": "mrteo-sguardo-sole-rare",
@@ -184,9 +201,9 @@
       "basePower": 6,
       "rarity": "RARE",
       "flavor": "Tendo a rimirare il vasto sole, non importa se mi acceco.",
-      "imageUrl": "https://drive.google.com/uc?id=1y2ZTvOGs5DtyVJwU3pTlu3a5p8A4up4Q",
       "artist": "Creatore di mondi",
-      "set": "Core Set 1"
+      "set": "Core Set 1",
+      "imageUrl": "https://drive.google.com/uc?id=1y2ZTvOGs5DtyVJwU3pTlu3a5p8A4up4Q"
     },
     {
       "id": "mrteo-sguardo-sole-epic",
@@ -196,9 +213,9 @@
       "basePower": 8,
       "rarity": "EPIC",
       "flavor": "Tendo a rimirare il vasto sole, non importa se mi acceco.",
-      "imageUrl": "https://drive.google.com/uc?id=1y2ZTvOGs5DtyVJwU3pTlu3a5p8A4up4Q",
       "artist": "Creatore di mondi",
-      "set": "Core Set 1"
+      "set": "Core Set 1",
+      "imageUrl": "https://drive.google.com/uc?id=1y2ZTvOGs5DtyVJwU3pTlu3a5p8A4up4Q"
     },
     {
       "id": "mrteo-sguardo-sole-legendary",
@@ -208,9 +225,9 @@
       "basePower": 10,
       "rarity": "LEGENDARY",
       "flavor": "Tendo a rimirare il vasto sole, non importa se mi acceco.",
-      "imageUrl": "https://drive.google.com/uc?id=1y2ZTvOGs5DtyVJwU3pTlu3a5p8A4up4Q",
       "artist": "Creatore di mondi",
-      "set": "Core Set 1"
+      "set": "Core Set 1",
+      "imageUrl": "https://drive.google.com/uc?id=1y2ZTvOGs5DtyVJwU3pTlu3a5p8A4up4Q"
     }
   ];
   
@@ -228,12 +245,36 @@
   window.addEventListener('hashchange', route);
   route();
   
-  // Home preview
-  $('#homePreview').innerHTML = cards.slice(0, 4).map(c => 
-    `<div class="card-mini" style="background:url('${c.imageUrl}') center/cover" title="${c.name}" onclick="openViewer('${c.id}')"></div>`
-  ).join('');
+  // Modified openViewer function to handle images with fallback
+  function openViewer(id) {
+    const card = cards.find(x => x.id === id);
+    let imageUrl = "https://placehold.co/600x400/1a1a2e/ffffff?text=" + encodeURIComponent(card.name);
+    
+    // Use the card's imageUrl if available
+    if (card.imageUrl) {
+      imageUrl = card.imageUrl;
+    }
+    
+    $('#vImg').src = imageUrl;
+    $('#vImg').onerror = function() {
+      this.src = "https://placehold.co/600x400/1a1a2e/ffffff?text=" + encodeURIComponent(card.name);
+    };
+    $('#vTitle').textContent = `${card.name} (${card.rarity})`;
+    viewer.showModal();
+  }
   
-  // Catalog
+  window.openViewer = openViewer;
+  
+  // Modified Home preview to handle images with fallback
+  $('#homePreview').innerHTML = cards.slice(0, 4).map(c => {
+    let imageUrl = "https://placehold.co/300x400/1a1a2e/ffffff?text=" + encodeURIComponent(c.name);
+    if (c.imageUrl) {
+      imageUrl = c.imageUrl;
+    }
+    return `<div class="card-mini" style="background:url('${imageUrl}') center/cover" title="${c.name}" onclick="openViewer('${c.id}')"></div>`;
+  }).join('');
+  
+  // Modified Catalog to handle images with fallback
   function renderCatalog() {
     const q = $('#q').value.toLowerCase();
     const r = $('#fRarity').value;
@@ -245,9 +286,13 @@
       (!e || c.element === e)
     );
     
-    $('#catalogGrid').innerHTML = filtered.map(c => 
-      `<div class="card-mini" style="background:url('${c.imageUrl}') center/cover" title="${c.name} - ${c.rarity}" onclick="openViewer('${c.id}')"></div>`
-    ).join('');
+    $('#catalogGrid').innerHTML = filtered.map(c => {
+      let imageUrl = "https://placehold.co/300x400/1a1a2e/ffffff?text=" + encodeURIComponent(c.name);
+      if (c.imageUrl) {
+        imageUrl = c.imageUrl;
+      }
+      return `<div class="card-mini" style="background:url('${imageUrl}') center/cover" title="${c.name} - ${c.rarity}" onclick="openViewer('${c.id}')"></div>`;
+    }).join('');
     
     $('#emptyState').hidden = !!filtered.length;
   }
@@ -258,13 +303,6 @@
   renderCatalog();
   
   // Viewer
-  function openViewer(id) {
-    const card = cards.find(x => x.id === id);
-    $('#vImg').src = card.imageUrl;
-    $('#vTitle').textContent = `${card.name} (${card.rarity})`;
-    viewer.showModal();
-  }
-  
   window.openViewer = openViewer;
   
   // Generator
@@ -289,6 +327,7 @@
   
   const EMO = { earth: '🪨', fire: '🔥', water: '💧' };
   
+  // Modified Generator to handle images with fallback
   function apply() {
     outs.name.textContent = refs.name.value;
     outs.rarity.textContent = refs.rarity.value;
@@ -300,9 +339,17 @@
     if (refs.img.value) {
       outs.img.src = refs.img.value;
       outs.img.style.display = 'block';
+      outs.img.onerror = function() {
+        this.style.display = 'none';
+      };
     } else {
-      outs.img.removeAttribute('src');
-      outs.img.style.display = 'none';
+      // Use default image if available
+      const defaultImageUrl = "https://drive.google.com/uc?id=1y2ZTvOGs5DtyVJwU3pTlu3a5p8A4up4Q";
+      outs.img.src = defaultImageUrl;
+      outs.img.style.display = 'block';
+      outs.img.onerror = function() {
+        this.style.display = 'none';
+      };
     }
   }
   
